@@ -1,0 +1,31 @@
+<h2>Reservas</h2>
+<p><%= link_to "Nova reserva", new_reserva_path, class: "button" %></p>
+<table>
+  <thead>
+    <tr>
+      <th>Hóspede</th>
+      <th>Hotel</th>
+      <th>Check-in</th>
+      <th>Check-out</th>
+      <th>Pessoas</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @reservas.each do |reserva| %>
+      <tr>
+        <td><%= link_to reserva.hospede.nome, reserva %></td>
+        <td><%= reserva.hotel.nome %></td>
+        <td><%= reserva.checkin %></td>
+        <td><%= reserva.checkout %></td>
+        <td><%= reserva.numeropessoas %></td>
+        <td><%= reserva.status %></td>
+        <td>
+          <%= link_to "Editar", edit_reserva_path(reserva) %> |
+          <%= link_to "Remover", reserva, method: :delete, data: { confirm: "Tem certeza?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

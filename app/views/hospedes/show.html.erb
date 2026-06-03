@@ -1,0 +1,9 @@
+<h2><%= @hospede.nome %></h2>
+<p><strong>Email:</strong> <%= @hospede.email %></p>
+<p><strong>Telefone:</strong> <%= @hospede.telefone %></p>
+<p><strong>País:</strong> <%= @hospede.pais %></p>
+<p><strong>Cidade:</strong> <%= @hospede.cidade %></p>
+<p>
+  <%= link_to "Editar", edit_hospede_path(@hospede) %> |
+  <%= link_to "Voltar", hospedes_path %>
+</p>

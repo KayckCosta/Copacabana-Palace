@@ -1,0 +1,25 @@
+<h2>Hóspedes</h2>
+<p><%= link_to "Novo hóspede", new_hospede_path, class: "button" %></p>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Email</th>
+      <th>Cidade</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @hospedes.each do |hospede| %>
+      <tr>
+        <td><%= link_to hospede.nome, hospede %></td>
+        <td><%= hospede.email %></td>
+        <td><%= hospede.cidade %></td>
+        <td>
+          <%= link_to "Editar", edit_hospede_path(hospede) %> |
+          <%= link_to "Remover", hospede, method: :delete, data: { confirm: "Tem certeza?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,12 @@
+<h2>Reserva de <%= @reserva.hospede.nome %></h2>
+<p><strong>Hotel:</strong> <%= @reserva.hotel.nome %></p>
+<p><strong>Quarto:</strong> <%= @reserva.quarto_num %></p>
+<p><strong>Check-in:</strong> <%= @reserva.checkin %></p>
+<p><strong>Check-out:</strong> <%= @reserva.checkout %></p>
+<p><strong>Regime:</strong> <%= @reserva.regime %></p>
+<p><strong>Pessoas:</strong> <%= @reserva.numeropessoas %></p>
+<p><strong>Status:</strong> <%= @reserva.status %></p>
+<p>
+  <%= link_to "Editar", edit_reserva_path(@reserva) %> |
+  <%= link_to "Voltar", reservas_path %>
+</p>

@@ -1,0 +1,56 @@
+<%= form_with(model: reserva, local: true) do |form| %>
+  <% if reserva.errors.any? %>
+    <div>
+      <h3><%= pluralize(reserva.errors.count, "erro") %> impedem o salvamento:</h3>
+      <ul>
+        <% reserva.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :hospede_id, "Hóspede" %><br>
+    <%= form.collection_select :hospede_id, @hospedes, :id, :nome, prompt: "Selecione um hóspede" %>
+  </div>
+
+  <div>
+    <%= form.label :hotel_id, "Hotel" %><br>
+    <%= form.collection_select :hotel_id, @hotels, :id, :nome, prompt: "Selecione um hotel" %>
+  </div>
+
+  <div>
+    <%= form.label :quarto_num, "Número do quarto" %><br>
+    <%= form.number_field :quarto_num %>
+  </div>
+
+  <div>
+    <%= form.label :checkin %><br>
+    <%= form.date_field :checkin %>
+  </div>
+
+  <div>
+    <%= form.label :checkout %><br>
+    <%= form.date_field :checkout %>
+  </div>
+
+  <div>
+    <%= form.label :regime %><br>
+    <%= form.select :regime, ["PA", "MP", "PC", "Todas As Refeições"], prompt: "Selecione um regime" %>
+  </div>
+
+  <div>
+    <%= form.label :numeropessoas, "Número de pessoas" %><br>
+    <%= form.number_field :numeropessoas %>
+  </div>
+
+  <div>
+    <%= form.label :status %><br>
+    <%= form.select :status, ["confirmada", "cancelada", "finalizada"], prompt: "Selecione o status" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

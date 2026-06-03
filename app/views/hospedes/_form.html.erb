@@ -1,0 +1,41 @@
+<%= form_with(model: hospede, local: true) do |form| %>
+  <% if hospede.errors.any? %>
+    <div>
+      <h3><%= pluralize(hospede.errors.count, "erro") %> impedem o salvamento:</h3>
+      <ul>
+        <% hospede.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nome %><br>
+    <%= form.text_field :nome, autofocus: true %>
+  </div>
+
+  <div>
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :telefone %><br>
+    <%= form.text_field :telefone %>
+  </div>
+
+  <div>
+    <%= form.label :pais %><br>
+    <%= form.text_field :pais %>
+  </div>
+
+  <div>
+    <%= form.label :cidade %><br>
+    <%= form.text_field :cidade %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

@@ -1,0 +1,8 @@
+<h2><%= @hotel.nome %></h2>
+<p><strong>Endereço:</strong> <%= @hotel.endereco %></p>
+<p><strong>Cidade:</strong> <%= @hotel.cidade %></p>
+<p><strong>Telefone:</strong> <%= @hotel.telefone %></p>
+<p>
+  <%= link_to "Editar", edit_hotel_path(@hotel) %> |
+  <%= link_to "Voltar", hotels_path %>
+</p>
