@@ -1,3 +1,10 @@
+<% if user_signed_in? %> 
+ <div> Welcome <%= current_user.email %> </div> 
+  <%= button_to "Sign out", destroy_user_session_path, method: :delete %> 
+<% else %>
+  <%= button_to "Sign in", new_user_session_path %> 
+<% end %>
+
 <h2>Hotéis</h2>
 <p><%= link_to "Novo hotel", new_hotel_path, class: "button" %></p>
 <table>
@@ -9,6 +16,7 @@
       <th></th>
     </tr>
   </thead>
+  
   <tbody>
     <% @hotels.each do |hotel| %>
       <tr>
@@ -22,4 +30,5 @@
       </tr>
     <% end %>
   </tbody>
-</table>
+  </table>
+  <%= paginate @hotels %>
