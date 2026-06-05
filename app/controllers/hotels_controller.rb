@@ -2,7 +2,7 @@ class HotelsController < ApplicationController
   before_action :set_hotel, only: %i[show edit update destroy]
 
   def index
-    @hotels = Hotel.order(:nome)
+    @hotels = Hotel.order(:nome).page params[:page]
   end
 
   def show
