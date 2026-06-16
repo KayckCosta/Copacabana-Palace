@@ -50,6 +50,11 @@ group :development do
   gem "web-console"
 end
 # paginação
+
 gem 'kaminari'
+
 # autenticação
 gem 'devise'
+
+# twitter bootstrap
+gem "twitter-bootstrap-rails"
