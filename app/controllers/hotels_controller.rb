@@ -1,8 +1,29 @@
 class HotelsController < ApplicationController
+  include CsvExportable
   before_action :set_hotel, only: %i[show edit update destroy]
 
   def index
     @hotels = Hotel.order(:nome).page params[:page]
+
+    respond_to do |format|
+      format.html
+      format.csv do
+        send_data generate_csv(
+          ["Nome", "Endereço", "Cidade", "Telefone", "Criado em"],
+          @hotels.map do |hotel|
+            [
+              hotel.nome,
+              hotel.endereco,
+              hotel.cidade,
+              hotel.telefone,
+              hotel.created_at&.strftime('%Y-%m-%d %H:%M:%S')
+            ]
+          end
+        ),
+        filename: "hotels-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.csv",
+        type: 'text/csv; charset=utf-8; header=present'
+      end
+    end
   end
 
   def show

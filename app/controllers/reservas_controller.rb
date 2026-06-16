@@ -1,9 +1,33 @@
 class ReservasController < ApplicationController
+  include CsvExportable
+
   before_action :set_reserva, only: %i[show edit update destroy]
   before_action :set_collections, only: %i[new edit create update]
 
   def index
     @reservas = Reserva.includes(:hotel, :hospede).order(:checkin)
+
+    respond_to do |format|
+      format.html
+      format.csv do
+        send_data generate_csv(
+          ["Hóspede", "Hotel", "Check-in", "Check-out", "Pessoas", "Status", "Criado em"],
+          @reservas.map do |reserva|
+            [
+              reserva.hospede&.nome,
+              reserva.hotel&.nome,
+              reserva.checkin,
+              reserva.checkout,
+              reserva.numeropessoas,
+              reserva.status,
+              reserva.created_at&.strftime('%Y-%m-%d %H:%M:%S')
+            ]
+          end
+        ),
+        filename: "reservas-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.csv",
+        type: 'text/csv; charset=utf-8; header=present'
+      end
+    end
   end
 
   def show

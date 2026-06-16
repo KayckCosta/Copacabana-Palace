@@ -1,8 +1,30 @@
 class HospedesController < ApplicationController
+  include CsvExportable
   before_action :set_hospede, only: %i[show edit update destroy]
 
   def index
     @hospedes = Hospede.order(:nome).page params[:page]
+
+    respond_to do |format|
+      format.html
+      format.csv do
+        send_data generate_csv(
+          ["Nome", "Email", "Telefone", "País", "Cidade", "Criado em"],
+          @hospedes.map do |hospede|
+            [
+              hospede.nome,
+              hospede.email,
+              hospede.telefone,
+              hospede.pais,
+              hospede.cidade,
+              hospede.created_at&.strftime('%Y-%m-%d %H:%M:%S')
+            ]
+          end
+        ),
+        filename: "hospedes-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.csv",
+        type: 'text/csv; charset=utf-8; header=present'
+      end
+    end
   end
 
   def show
@@ -46,6 +68,35 @@ class HospedesController < ApplicationController
 
   def hospede_params
     params.require(:hospede).permit(:nome, :email, :telefone, :pais, :cidade)
+  end
+
+  def generate_csv(hospedes)
+    rows = []
+    rows << csv_row(["Nome", "Email", "Telefone", "Criado em", "Atualizado em"])
+
+    hospedes.find_each do |hospede|
+      rows << csv_row([
+        hospede.nome,
+        hospede.email,
+        hospede.telefone,
+        hospede.created_at&.strftime('%Y-%m-%d %H:%M:%S'),
+        hospede.updated_at&.strftime('%Y-%m-%d %H:%M:%S')
+      ])
+    end
+
+    rows.join("\n")
+  end
+
+  def csv_row(fields)
+    fields.map { |value| csv_escape(value.to_s) }.join(",")
+  end
+
+  def csv_escape(value)
+    if value.include?(",") || value.include?("\n") || value.include?("\r") || value.include?("\"")
+      "\"#{value.gsub('"', '""')}\""
+    else
+      value
+    end
   end
 end
 
