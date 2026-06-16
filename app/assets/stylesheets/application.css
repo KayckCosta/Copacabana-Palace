@@ -85,3 +85,39 @@ input[type="submit"]:hover,
 button:hover {
   background: #0056b3;
 }
+
+.login-card {
+  border: none;
+  border-radius: 1rem;
+}
+
+.login-card .card-body {
+  background: #ffffff;
+}
+
+.login-card .card-title {
+  font-weight: 700;
+}
+
+.login-form .form-label {
+  font-weight: 600;
+}
+
+.login-form .form-control {
+  box-shadow: none;
+  border: 1px solid #ced4da;
+}
+
+.login-form .btn-primary {
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.login-form .btn-primary:hover {
+  background: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+body {
+  background: linear-gradient(135deg, #e9f2ff 0%, #f8fbff 100%);
+}

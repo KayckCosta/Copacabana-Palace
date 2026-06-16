@@ -21,7 +21,7 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
+          <ul class="navbar-nav me-auto">
             <li class="nav-item">
               <%= link_to "Hotéis", hotels_path, class: "nav-link" %>
             </li>
@@ -34,6 +34,24 @@
               <%= link_to "Reservas", reservas_path, class: "nav-link" %>
             </li>
           </ul>
+
+          <ul class="navbar-nav">
+            <% if user_signed_in? %>
+              <li class="nav-item d-flex align-items-center">
+                <span class="navbar-text text-white me-3">Olá, <%= current_user.email %></span>
+              </li>
+              <li class="nav-item">
+                <%= button_to "Sair", destroy_user_session_path,
+                              method: :delete,
+                              form: { class: "d-inline" },
+                              class: "btn btn-outline-light btn-sm" %>
+              </li>
+            <% else %>
+              <li class="nav-item">
+                <%= link_to "Entrar", new_user_session_path, class: "btn btn-outline-light btn-sm" %>
+              </li>
+            <% end %>
+          </ul>
         </div>
       </div>
     </nav>
@@ -43,7 +61,7 @@
       <%= yield %>
 
       <footer class="mt-5 py-3 border-top">
-        <p class="text-muted">&copy; Company 2026</p>
+        <p class="text-muted">&copy; Copacabana Palace 2026</p>
       </footer>
     </div>
 

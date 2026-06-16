@@ -1,5 +1,9 @@
 <h2>Reservas</h2>
-<p><%= link_to "Nova reserva", new_reserva_path, class: "button" %></p>
+<p>
+  <%= link_to "Nova reserva", new_reserva_path, class: "button" %>
+  <%= link_to "Exportar CSV", reservas_path(format: :csv), class: "button" %>
+</p>
+
 <table>
   <thead>
     <tr>

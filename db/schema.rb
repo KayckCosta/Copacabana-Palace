@@ -10,36 +10,36 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_16_114014) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_16_144000) do
   create_table "hospedes", force: :cascade do |t|
     t.string "cidade"
     t.datetime "created_at", null: false
-    t.string "email", null: false
-    t.string "nome", null: false
+    t.string "email"
+    t.string "nome"
     t.string "pais"
     t.string "telefone"
     t.datetime "updated_at", null: false
   end
 
   create_table "hotels", force: :cascade do |t|
-    t.string "cidade", null: false
+    t.string "cidade"
     t.datetime "created_at", null: false
-    t.string "endereco", null: false
-    t.string "nome", null: false
-    t.string "telefone", null: false
+    t.string "endereco"
+    t.string "nome"
+    t.string "telefone"
     t.datetime "updated_at", null: false
   end
 
   create_table "reservas", force: :cascade do |t|
-    t.date "checkin", null: false
-    t.date "checkout", null: false
+    t.date "checkin"
+    t.date "checkout"
     t.datetime "created_at", null: false
     t.integer "hospede_id", null: false
     t.integer "hotel_id", null: false
-    t.integer "numeropessoas", null: false
-    t.integer "quarto_num", null: false
+    t.integer "numeropessoas"
+    t.integer "quarto_num"
     t.string "regime"
-    t.string "status", default: "confirmada"
+    t.string "status"
     t.datetime "updated_at", null: false
     t.index ["hospede_id"], name: "index_reservas_on_hospede_id"
     t.index ["hotel_id"], name: "index_reservas_on_hotel_id"

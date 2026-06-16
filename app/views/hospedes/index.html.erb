@@ -1,5 +1,8 @@
 <h2>Hóspedes</h2>
-<p><%= link_to "Novo hóspede", new_hospede_path, class: "button" %></p>
+<p>
+  <%= link_to "Novo hóspede", new_hospede_path, class: "button" %>
+  <%= link_to "Exportar CSV", hospedes_path(format: :csv), class: "button" %>
+</p>
 <table>
   <thead>
     <tr>
