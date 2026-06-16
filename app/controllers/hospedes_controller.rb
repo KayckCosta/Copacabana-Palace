@@ -2,7 +2,7 @@ class HospedesController < ApplicationController
   before_action :set_hospede, only: %i[show edit update destroy]
 
   def index
-    @hospedes = Hospede.order(:nome)
+    @hospedes = Hospede.order(:nome).page params[:page]
   end
 
   def show
@@ -47,4 +47,17 @@ class HospedesController < ApplicationController
   def hospede_params
     params.require(:hospede).permit(:nome, :email, :telefone, :pais, :cidade)
   end
+end
+
+def generate_pdf
+  hospedes = Hospede.order(:nome)
+
+  pdf_content = PdfGeneratorService.new(hospedes).generate_pdf
+
+  send_data(
+    pdf_content,
+    filename: "hospedes.pdf",
+    type: "application/pdf",
+    disposition: "attachment"
+  )
 end

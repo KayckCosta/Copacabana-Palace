@@ -1,5 +1,8 @@
 <h2>Hóspedes</h2>
-<p><%= link_to "Novo hóspede", new_hospede_path, class: "button" %></p>
+<p>
+<%= link_to "Novo hóspede", new_hospede_path, class: "button" %>
+<%= link_to "Gerar PDF", generate_pdf_path(format: :pdf), class: "button" %> </br>
+</p>
 <table>
   <thead>
     <tr>
@@ -10,6 +13,8 @@
     </tr>
   </thead>
   <tbody>
+  
+              
     <% @hospedes.each do |hospede| %>
       <tr>
         <td><%= link_to hospede.nome, hospede %></td>
@@ -23,3 +28,4 @@
     <% end %>
   </tbody>
 </table>
+<%= paginate @hospedes %>
