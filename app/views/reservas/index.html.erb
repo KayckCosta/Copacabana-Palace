@@ -2,6 +2,7 @@
 <p>
   <%= link_to "Nova reserva", new_reserva_path, class: "button" %>
   <%= link_to "Exportar CSV", reservas_path(format: :csv), class: "button" %>
+  <%= link_to "Gerar PDF", reservas_path(format: :pdf), class: "button" %>
 </p>
 
 <table>

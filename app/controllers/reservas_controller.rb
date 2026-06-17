@@ -27,6 +27,26 @@ class ReservasController < ApplicationController
         filename: "reservas-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.csv",
         type: 'text/csv; charset=utf-8; header=present'
       end
+      format.pdf do
+        pdf = Prawn::Document.new
+        pdf.text "Relatório de Reservas", size: 20, style: :bold
+        pdf.move_down 20
+
+        dados = [["Hóspede", "Hotel", "Check-in", "Check-out", "Pessoas", "Status"]]
+        @reservas.each do |reserva|
+          dados << [reserva.hospede&.nome, reserva.hotel&.nome, reserva.checkin.to_s, reserva.checkout.to_s, reserva.numeropessoas.to_s, reserva.status.to_s]
+        end
+
+        pdf.table(dados, header: true, width: pdf.bounds.width) do |table|
+          table.row(0).font_style = :bold
+          table.row(0).background_color = 'EDEFF5'
+        end
+
+        send_data pdf.render,
+                  filename: "reservas-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.pdf",
+                  type: 'application/pdf',
+                  disposition: 'attachment'
+      end
     end
   end
 
@@ -62,6 +82,8 @@ class ReservasController < ApplicationController
     @reserva.destroy
     redirect_to reservas_url, notice: "Reserva removida."
   end
+
+  # collection-level exports handled in index (CSV already present, PDF added)
 
   private
 

@@ -2,6 +2,7 @@
 <p>
   <%= link_to "Novo hotel", new_hotel_path, class: "button" %>
   <%= link_to "Exportar CSV", hotels_path(format: :csv), class: "button" %>
+  <%= link_to "Gerar PDF", hotels_path(format: :pdf), class: "button" %>
 </p>
 
 <table>

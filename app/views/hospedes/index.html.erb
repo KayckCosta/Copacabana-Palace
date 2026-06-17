@@ -1,7 +1,9 @@
 <h2>Hóspedes</h2>
 <p>
 <%= link_to "Novo hóspede", new_hospede_path, class: "button" %>
-<%= link_to "Gerar PDF", generate_pdf_path(format: :pdf), class: "button" %> </br>
+<%= link_to "Exportar CSV", hospedes_path(format: :csv), class: "button" %>
+<%= link_to "Gerar PDF", hospedes_path(format: :pdf), class: "button" %>
+</br>
 </p>
 <table>
   <thead>

@@ -23,6 +23,26 @@ class HotelsController < ApplicationController
         filename: "hotels-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.csv",
         type: 'text/csv; charset=utf-8; header=present'
       end
+      format.pdf do
+        pdf = Prawn::Document.new
+        pdf.text "Relatório de Hotéis", size: 20, style: :bold
+        pdf.move_down 20
+
+        dados = [["Nome", "Endereço", "Cidade", "Telefone"]]
+        @hotels.each do |hotel|
+          dados << [hotel.nome, hotel.endereco, hotel.cidade, hotel.telefone]
+        end
+
+        pdf.table(dados, header: true, width: pdf.bounds.width) do |table|
+          table.row(0).font_style = :bold
+          table.row(0).background_color = 'EDEFF5'
+        end
+
+        send_data pdf.render,
+                  filename: "hotels-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.pdf",
+                  type: 'application/pdf',
+                  disposition: 'attachment'
+      end
     end
   end
 

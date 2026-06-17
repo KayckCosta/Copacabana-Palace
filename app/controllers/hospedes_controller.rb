@@ -24,6 +24,16 @@ class HospedesController < ApplicationController
         filename: "hospedes-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.csv",
         type: 'text/csv; charset=utf-8; header=present'
       end
+      format.pdf do
+        pdf_content = PdfGeneratorService.new(@hospedes).generate_pdf
+
+        send_data(
+          pdf_content,
+          filename: "hospedes-#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.pdf",
+          type: 'application/pdf',
+          disposition: 'attachment'
+        )
+      end
     end
   end
 
@@ -60,6 +70,9 @@ class HospedesController < ApplicationController
     redirect_to hospedes_url, notice: "Hóspede removido."
   end
 
+  
+
+  # collection-level exports handled in index (CSV already present, PDF added)
   private
 
   def set_hospede
@@ -69,46 +82,4 @@ class HospedesController < ApplicationController
   def hospede_params
     params.require(:hospede).permit(:nome, :email, :telefone, :pais, :cidade)
   end
-
-  def generate_csv(hospedes)
-    rows = []
-    rows << csv_row(["Nome", "Email", "Telefone", "Criado em", "Atualizado em"])
-
-    hospedes.find_each do |hospede|
-      rows << csv_row([
-        hospede.nome,
-        hospede.email,
-        hospede.telefone,
-        hospede.created_at&.strftime('%Y-%m-%d %H:%M:%S'),
-        hospede.updated_at&.strftime('%Y-%m-%d %H:%M:%S')
-      ])
-    end
-
-    rows.join("\n")
-  end
-
-  def csv_row(fields)
-    fields.map { |value| csv_escape(value.to_s) }.join(",")
-  end
-
-  def csv_escape(value)
-    if value.include?(",") || value.include?("\n") || value.include?("\r") || value.include?("\"")
-      "\"#{value.gsub('"', '""')}\""
-    else
-      value
-    end
-  end
-end
-
-def generate_pdf
-  hospedes = Hospede.order(:nome)
-
-  pdf_content = PdfGeneratorService.new(hospedes).generate_pdf
-
-  send_data(
-    pdf_content,
-    filename: "hospedes.pdf",
-    type: "application/pdf",
-    disposition: "attachment"
-  )
 end
