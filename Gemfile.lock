@@ -217,7 +217,7 @@ GEM
     prawn (2.4.0)
       pdf-core (~> 0.9.0)
       ttfunk (~> 1.7)
-    prawn-icon (3.1.0)
+    prawn-icon (4.1.0)
       prawn (>= 1.1.0, < 3.0.0)
     prawn-rails (1.6.0)
       actionview (>= 3.1.0)
@@ -398,7 +398,7 @@ DEPENDENCIES
   letter_opener
   matrix (~> 0.4.3)
   prawn (~> 2.4)
-  prawn-icon (~> 3.1)
+  prawn-icon (~> 4.1)
   prawn-rails
   prawn-table (~> 0.2.2)
   propshaft
@@ -496,7 +496,7 @@ CHECKSUMS
   pdf-core (0.9.0) sha256=4f368b2f12b57ec979872d4bf4bd1a67e8648e0c81ab89801431d2fc89f4e0bb
   pp (0.6.3) sha256=2951d514450b93ccfeb1df7d021cae0da16e0a7f95ee1e2273719669d0ab9df6
   prawn (2.4.0) sha256=82062744f7126c2d77501da253a154271790254dfa8c309b8e52e79bc5de2abd
-  prawn-icon (3.1.0) sha256=b3c1d88823ae0648691ca6053e8c9a2863b306824a1ed71a4c38128f97203311
+  prawn-icon (4.1.0) sha256=a56522a7aa15eb8b9d4be1e3d879536cba4d8a0a8b1ee7e622976023f4bfe3b5
   prawn-rails (1.6.0) sha256=99ad1927c8ef02f6d1b33b9902014035fc053a54198cceeb8181d955f94b77c8
   prawn-table (0.2.2) sha256=336d46e39e003f77bf973337a958af6a68300b941c85cb22288872dc2b36addb
   prettyprint (0.2.0) sha256=2bc9e15581a94742064a3cc8b0fb9d45aae3d03a1baa6ef80922627a0766f193
