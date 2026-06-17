@@ -65,5 +65,5 @@ gem 'prawn-rails'
 gem "matrix", "~> 0.4.3"
 gem "prawn", "~> 2.4" # for generating pdfs
 gem "prawn-table", "~> 0.2.2" # for adding tables to prawn pdfs, - 
-gem "prawn-icon", "~> 3.1" # You may need this if you want to use icons at all
+gem "prawn-icon", "~> 4.1" # You may need this if you want to use icons at all
 gem "letter_opener", group: :development # add this under the development section.
